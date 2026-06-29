@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fredrick-logan-dev.vercel.app/sitemap.xml

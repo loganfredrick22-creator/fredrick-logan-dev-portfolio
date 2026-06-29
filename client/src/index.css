@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --bg-primary: #0A0A0F;
+  --bg-secondary: #0F0F1A;
+  --bg-tertiary: #141420;
+  --accent-green: #00E676;
+  --accent-purple: #7B2FBE;
+  --accent-success: #00FF88;
+  --text-primary: #E8E8F0;
+  --text-secondary: #8888AA;
+  --text-muted: #4A4A6A;
+  --border-subtle: #1E1E30;
+  --border-glow: rgba(0, 230, 118, 0.15);
+  --gradient-hero: linear-gradient(135deg, #00E676 0%, #7B2FBE 100%);
+}
+
+[data-theme="light"] {
+  --bg-primary: #F0F0F8;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #E8E8F4;
+  --accent-green: #00B050;
+  --accent-purple: #7B2FBE;
+  --accent-success: #00CC6A;
+  --text-primary: #0A0A1A;
+  --text-secondary: #555577;
+  --text-muted: #8888AA;
+  --border-subtle: #D0D0E8;
+  --border-glow: rgba(0, 176, 80, 0.15);
+  --gradient-hero: linear-gradient(135deg, #00B050 0%, #7B2FBE 100%);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+main {
+  padding-top: 72px;
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: var(--accent-green);
+  color: var(--bg-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(40% 0 60% 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(60% 0 40% 0); transform: translate(2px, -1px); }
+  60% { clip-path: inset(10% 0 90% 0); transform: translate(-1px, 1px); }
+  80% { clip-path: inset(70% 0 30% 0); transform: translate(1px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(60% 0 40% 0); transform: translate(0); }
+  20% { clip-path: inset(30% 0 70% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(50% 0 50% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(80% 0 20% 0); transform: translate(1px, -2px); }
+  80% { clip-path: inset(10% 0 90% 0); transform: translate(-1px, 1px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes rotate-border {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 230, 118, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(0, 230, 118, 0.5); }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
